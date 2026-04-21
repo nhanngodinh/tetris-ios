@@ -30,11 +30,10 @@ jobs:
             -p:CodesignKey="" \
             -p:CodesignProvision="" \
             -p:EnableCodeSigning=false
-        working-directory: tetris-ios
 
       - name: Package IPA
         run: |
-          APP=$(find tetris-ios/bin/Release/net8.0-ios/ios-arm64 -name "*.app" | head -1)
+          APP=$(find bin/Release/net8.0-ios/ios-arm64 -name "*.app" | head -1)
           echo "Found: $APP"
           mkdir -p Payload
           cp -r "$APP" Payload/
