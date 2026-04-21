@@ -16,7 +16,7 @@ jobs:
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '9.0.x'
 
       - name: Install MAUI iOS workload
         run: dotnet workload install maui-ios
@@ -33,7 +33,7 @@ jobs:
 
       - name: Package IPA
         run: |
-          APP=$(find bin/Release/net8.0-ios/ios-arm64 -name "*.app" | head -1)
+          APP=$(find bin/Release/net9.0-ios/ios-arm64 -name "*.app" | head -1)
           echo "Found: $APP"
           mkdir -p Payload
           cp -r "$APP" Payload/
